@@ -497,7 +497,7 @@ select option { background: var(--surface); color: var(--text); }
       <span id="obj-depart">—</span><span style="color:var(--blue);font-weight:700;" id="obj-current">—</span><span id="obj-cible">—</span>
     </div>
     <div class="obj-bar-wrap"><div class="obj-bar" id="obj-bar" style="width:0%"></div></div>
-    <div class="text-muted" style="margin-top:6px;">Rythme : <b style="color:var(--text);">0,5–0,8 kg/semaine</b> · Durée estimée : 3–4 mois</div>
+    <div class="text-muted" style="margin-top:6px;">Rythme : <b style="color:var(--text);">0,3 kg/semaine</b> · Durée estimée : ~6 mois (fin février)</div>
   </div>
   <div class="card">
     <div class="card-title" id="fc-zones-title">❤️ Zones FC</div>
@@ -526,7 +526,7 @@ select option { background: var(--surface); color: var(--text); }
 <div id="plan" class="section">
   <div class="card">
     <div class="card-title" id="plan-title">📅 Plan hebdomadaire</div>
-    <div class="text-muted" id="plan-subtitle" style="margin-bottom:12px;">2–3 séances/semaine · Priorité Z2 perte de poids</div>
+    <div class="text-muted" id="plan-subtitle" style="margin-bottom:12px;">Objectif semaine (souple) : 1-2 vélo, 2 footing/marche, un peu de sport maison</div>
     <div id="week-grid"></div>
   </div>
   <div class="card" id="day-detail" style="display:none;">
@@ -537,8 +537,9 @@ select option { background: var(--surface); color: var(--text); }
     <div class="card-title">💡 Les 5 règles d'or</div>
     <div style="font-size:14px;line-height:2.1;">
       <span class="tag">80/20</span> L'alimentation compte pour 80% du résultat.<br>
-      <span class="tag">Déficit</span> ~400–500 kcal/jour · objectif ~1 800 kcal/jour.<br>
-      <span class="tag">Protéines</span> Minimum 150g/jour pour préserver le muscle.<br>
+      <span class="tag">Déficit</span> ~350 kcal/jour · objectif ~2 400 kcal/jour.<br>
+      <span class="tag">Protéines</span> 160g/jour pour préserver le muscle.<br>
+      <span class="tag">Alcool</span> Max 7 verres/semaine — le vrai levier.<br>
       <span class="tag">Sommeil</span> Moins de 7h = perte musculaire augmentée de 15%.<br>
       <span class="tag">Z2</span> Endurance basse intensité = oxydation directe des graisses.
     </div>
@@ -1369,13 +1370,13 @@ function showSection(id, e) {
 
 // ===== PLAN VINCENT =====
 const plan = [
-  { jour: 'Lundi', type: 'course', label: 'Footing Z2 — Endurance fondamentale', duree: '40–50 min', fc: '101–118 bpm', badge: 'badge-run', detail: '<b>Échauffement</b> : 8 min marche rapide<br><b>Corps</b> : 35–40 min course Z2 (101–118 bpm) — allure confortable, tu peux parler<br><b>Retour au calme</b> : 5 min marche + étirements<br><br>💡 Séance reine pour brûler les graisses. Résiste à l\'envie d\'accélérer !' },
-  { jour: 'Mardi', type: 'repos', label: 'Repos actif', duree: 'Libre', fc: '—', badge: 'badge-repos', detail: 'Journée sans cardio. Marche 20 min si envie. Étirements. Hydratation ++.' },
-  { jour: 'Mercredi', type: 'velo', label: 'Gravel / Vélo Z2 — Sortie longue', duree: '60–90 min', fc: '101–118 bpm', badge: 'badge-velo', detail: '<b>Sortie vélo ou gravel</b> en zone 2<br>FC cible : 101–118 bpm — ne force pas dans les montées<br>Distance indicative : 25–45 km<br><br>💡 Idéal tôt le matin avant les travaux de vigne.' },
-  { jour: 'Jeudi', type: 'repos', label: 'Repos', duree: 'Libre', fc: '—', badge: 'badge-repos', detail: 'Repos. Les travaux à la vigne comptent déjà comme activité physique !' },
-  { jour: 'Vendredi', type: 'course', label: 'Fractionné — Option intensité', duree: '35–45 min', fc: 'Z3–Z4', badge: 'badge-run', detail: '<b>Échauffement</b> : 10 min footing léger<br><b>Fractionné</b> : 6 x 3 min à Z3-Z4 (118–152 bpm) / récup 2 min trot<br><b>Retour au calme</b> : 8 min léger + étirements<br><br>⚠️ Seulement si les 2 premières séances de la semaine sont faites.' },
-  { jour: 'Samedi', type: 'velo', label: 'Vélo plaisir ou repos', duree: '1h–2h', fc: 'Z2 max', badge: 'badge-velo', detail: '<b>Sortie longue plaisir</b> sur les routes de l\'Hérault<br>Reste en Z2 — pas de performance, juste du volume<br>Distance : 40–70 km selon envie<br><br>💡 Semaine chargée à la vigne ? Remplace par repos total.' },
-  { jour: 'Dimanche', type: 'repos', label: 'Repos complet', duree: '—', fc: '—', badge: 'badge-repos', detail: 'Récupération totale. Sommeil, hydratation. Prépare la semaine.' },
+  { jour: 'Lundi', type: 'muscu', label: 'Sport maison — Rameur + poids', duree: '20–30 min', fc: 'Z1–Z2', badge: 'badge-muscu', detail: '<b>Échauffement</b> : 8–10 min rameur Z1-Z2 léger<br><b>Corps</b> : 2-3 tours de : rowing rameur, rows debout élastique, développé épaule élastique, curl biceps (haltères 4 kg), ponts fessiers<br><b>Retour au calme</b> : étirements<br><br>💡 Le pont fessier remplace en toute sécurité le Superman / Good Morning (contre-indiqués). Emploi du temps chargé ? Réduis la durée plutôt que de sauter la séance.' },
+  { jour: 'Mardi', type: 'marche', label: 'Footing ou marche', duree: '30–40 min', fc: 'Z1–Z2', badge: 'badge-marche', detail: 'Footing tranquille ou marche rapide, selon l\'envie et le temps disponible.<br><br>💡 Aucune pression de performance — l\'idée est juste de bouger régulièrement.' },
+  { jour: 'Mercredi', type: 'repos', label: 'Repos', duree: 'Libre', fc: '—', badge: 'badge-repos', detail: 'Jour sans séance prévue. Bascule ici une séance d\'un autre jour si ton planning a changé.' },
+  { jour: 'Jeudi', type: 'velo', label: 'Vélo Z2', duree: '45–90 min', fc: '101–118 bpm', badge: 'badge-velo', detail: '<b>Sortie vélo</b> en zone 2<br>FC cible : 101–118 bpm — ne force pas dans les montées<br><br>💡 Cale la durée sur le temps que tu as ce jour-là, l\'important est la régularité plus que le volume.' },
+  { jour: 'Vendredi', type: 'muscu', label: 'Sport maison — Rameur + poids (variante)', duree: '20–30 min', fc: 'Z1–Z2', badge: 'badge-muscu', detail: '<b>Échauffement</b> : 8–10 min rameur Z1-Z2 léger<br><b>Corps</b> : 2-3 tours de : tirage horizontal élastique, extension triceps élastique, squats sur chaise/box (amplitude confortable), curl biceps (haltères 4 kg), planche 20-30s<br><b>Retour au calme</b> : étirements<br><br>💡 Le squat sur chaise remplace le squat profond (contre-indiqué).' },
+  { jour: 'Samedi', type: 'velo', label: 'Vélo ou footing/marche', duree: '45–90 min', fc: 'Z2', badge: 'badge-velo', detail: 'Vélo Z2 si tu en as l\'occasion, sinon footing ou marche plus longue.<br><br>💡 Objectif de la semaine : au moins 1-2 vélo + 2 footing/marche + un peu de sport maison — casés où ça rentre dans le planning, pas figés sur ces jours précis.' },
+  { jour: 'Dimanche', type: 'repos', label: 'Repos complet', duree: '—', fc: '—', badge: 'badge-repos', detail: 'Récupération totale. Marche libre si envie. Sommeil, hydratation. Prépare la semaine.' },
 ];
 
 function renderPlan() {
