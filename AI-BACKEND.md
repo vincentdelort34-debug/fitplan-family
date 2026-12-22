@@ -13,10 +13,10 @@ Le frontend (`index.html`) appelle l'IA en same-origin via `fetch('/api/chat', .
 Nom du modele lu depuis la variable Vercel `ANTHROPIC_MODEL`, fallback dans le code :
 
 ```js
-const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
+const model = resolveModel() // api/_lib/ai.js : claude-sonnet-5-6 par défaut;
 ```
 
-Valeur actuelle : `ANTHROPIC_MODEL = claude-sonnet-4-5` (Production + Preview).
+Un ancien modèle retiré laissé dans `ANTHROPIC_MODEL` est ignoré.
 
 ## En cas de depreciation de modele (procedure 30 s)
 1. Vercel > projet `fitplan-family` > Settings > Environment Variables.
